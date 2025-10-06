@@ -1,0 +1,1 @@
+UEBA models and scoring service. Train models with notebooks or scripts in ueba/models/.

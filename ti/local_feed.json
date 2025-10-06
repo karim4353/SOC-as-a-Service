@@ -1,0 +1,12 @@
+{
+  "iocs": [
+    {
+      "type": "ip",
+      "value": "203.0.113.45"
+    },
+    {
+      "type": "domain",
+      "value": "malicious.example"
+    }
+  ]
+}

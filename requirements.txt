@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pytest
+scikit-learn
+joblib
+pillow
+pyyaml
+requests

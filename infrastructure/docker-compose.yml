@@ -1,0 +1,63 @@
+version: '3.8'
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.13
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - 9200:9200
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.17.13
+    ports:
+      - 5601:5601
+    depends_on:
+      - elasticsearch
+  logstash:
+    image: docker.elastic.co/logstash/logstash:7.17.13
+    volumes:
+      - ../siem/elastic/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    depends_on:
+      - elasticsearch
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=saas
+      - POSTGRES_PASSWORD=$[PLACEHOLDER]
+      - POSTGRES_DB=soc
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  api:
+    build: ../../api
+    ports:
+      - 8000:8000
+    depends_on:
+      - postgres
+      - elasticsearch
+  ueba:
+    build: ../../ueba
+    ports:
+      - 8100:8100
+    depends_on:
+      - elasticsearch
+  soar:
+    build: ../../soar/executor
+    depends_on:
+      - api
+      - postgres
+  simulator:
+    build: ../../simulator
+    command: python generator.py --scenario simulator/scenarios/phishing_campaign.yaml --rate 5
+    depends_on:
+      - logstash
+volumes:
+  esdata:
+  pgdata:

@@ -1,0 +1,1 @@
+Splunk templates for saved searches (placeholder).

@@ -1,0 +1,8 @@
+name: contain_endpoint
+steps:
+  - id: enrich
+    action: fetch_ti
+  - id: isolate
+    action: isolate_endpoint
+  - id: ticket
+    action: create_ticket

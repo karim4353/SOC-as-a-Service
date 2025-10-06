@@ -1,0 +1,15 @@
+README.md — overview & quickstart
+docs/ — architecture, runbooks, compliance
+infrastructure/ — docker-compose, terraform examples, .env.example
+siem/ — Elastic ingest pipelines, Kibana objects, ElastAlert rules
+soar/ — playbooks and local executor
+ueba/ — ML training and scoring service
+ti/ — TI connectors and local feed JSON
+simulator/ — event generator and scenarios
+api/ — FastAPI tenant & alerts API
+tickets/ — Postgres schema & ticket stubs
+dashboard/ — Kibana import objects & screenshots
+tests/ — unit & integration tests
+ci/ — GitHub Actions workflows
+tools/ — orchestration scripts
+reports/ — sample incident reports & GDPR notes
